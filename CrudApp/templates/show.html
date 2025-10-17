@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products Table</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+    <h2>Product List</h2>
+
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Product Name</th>
+            <th>Cost</th>
+        </tr>
+        {% for p in products %}
+        <tr>
+            <td>{{ p.id }}</td>
+            <td>{{ p.name }}</td>
+            <td>{{ p.cost }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="3">No products found.</td></tr>
+        {% endfor %}
+    </table>
+
+    <h3>Add a New Product</h3>
+    <form method="POST">
+        {% csrf_token %}
+        <input type="text" name="name" placeholder="Enter product name" ><br>
+        <input type="number" name="cost" placeholder="Enter cost" ><br>
+        <button type="submit">Add Product</button>
+    </form>
+
+</body>
+</html>
